@@ -16,7 +16,31 @@ Para el reconocimiento de una palabra se hace uso de una red neuronal con la sig
 | dense2 (Dense) | (None, 32, 81) | 10449 | bidirectional_1[0][0]|
 | ctc_loss (CTCLayer) | (None, 32, 81) | 0 | label[0][0], dense2[0][0]|
 
-Las capas `Conv1`, `pool1`, `Conv2` y `pool2` son dos redes convolucionales, despues de las cual las capas `reshape`, `dense1` y `dropout` se encargan de redimensionar los datos para que las capas recurrentes (`bidirectional` y `bidirectional_1`) puedan procesar los datos. Luego los datos se pasan a la capa `dense2` que entrega un resultado y por último la capa CTC que se encarga de arreglarlo. Como optimizador para el modelo se usa el algoritmo Adam.
+1. `image`: Capa de entrada, se reciben las imágenes de dimensión 128x32 en escala de grises normalizados a float.
+
+2. `Conv1`: Capa convolucional aprende 32 features estadísticos de cada pixel, por lo que incrementamos dimensiones.
+
+3. `pool1`: Elimina redundancias detectadas entre los píxeles y sus características por lo que reducimos en dimensión.
+
+4. `Conv2`: Equivalente a `Conv1`.
+
+5. `pool2`: Equivalente a `pool1`.
+
+6. `reshape`: Expresa los datos de una manera más conveniente eliminando una dimensión.
+
+7. `dense1`: Se reducen la entrada sin pérdida de información.
+
+8. `dropout`: Descarta neuronas aleatoriamente para evitar overfitting.
+
+9. `bidirectional`: Aprende relaciones de orden en la entrada.
+
+10. `bidirectional_1`: Equivalente a `bidirectional`.
+
+11. `label`: Capa de entrada para las etiquetas asociadas a las imágenes.
+
+12. `dense2`: Equivalente a `dense1`.
+
+13. `ctc_loss`: Aprende a separar caracteres.
 
 Como métrica para medir el rendimiento del modelo se usa la distancia de edición que consiste en contar la cantidad de operaciones necesarias para convertir una cadena en otra, el desempeño del modelo se mide como la distancia de edición promedio.
 

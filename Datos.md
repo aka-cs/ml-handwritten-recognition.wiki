@@ -1,5 +1,3 @@
-# Datos
-
 Se hace uso del dataset [IAM](https://fki.tic.heia-fr.ch/databases/iam-handwriting-database) que contiene imágenes en formato PNG de textos escritos a mano con el propósito de ser usado para entrenar y probar el rendimiento de reconocedores de texto. Todos los textos en el dataset se construyeron utilizando el corpus LOB.
 
 El dataset lo dividimos con una proporción 90:5:5, tomando el 90% de los datos para entrenamiento, el 5% para validación y el resto de prueba.

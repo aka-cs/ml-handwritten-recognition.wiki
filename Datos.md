@@ -2,7 +2,7 @@ Se hace uso del dataset [IAM](https://fki.tic.heia-fr.ch/databases/iam-handwriti
 
 El dataset lo dividimos con una proporción 90:5:5, tomando el 90% de los datos para entrenamiento, el 5% para validación y el resto de prueba.
 
-El dataset posee un archivo `words.txt` en el que las líneas con # son metadatos, que podemos ignorar, pero que nos da para cada imagen, el label asociado, y sigue el siguiente formato:
+El dataset posee un archivo `words.txt` en el que las líneas con # son metadatos, que podemos ignorar, el resto de las líneas nos brindan información sobre cada imagen y sigue el siguiente formato:
 
 ```text
 # format: a01-000u-00-00 ok 154 1 408 768 27 51 AT A

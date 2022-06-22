@@ -42,8 +42,10 @@ Para el reconocimiento de una palabra se hace uso de una red neuronal con la sig
 
 13. `ctc_loss`: Aprende a separar caracteres.
 
+Una vez terminado el procesamiento por parte de la red neuronal, es necesario pasar los resultados de la capa CTC a otra función que devuelve la palabra que el algoritmo interpreta a partir de la imagen.
+
 Como métrica para medir el rendimiento del modelo se usa la distancia de edición que consiste en contar la cantidad de operaciones necesarias para convertir una cadena en otra, el desempeño del modelo se mide como la distancia de edición promedio.
 
 El modelo se entrena realizando 50 epochs, usando el conjunto de entrenamiento y de validación, además de la métrica ya mencionada.
 
-Para el reconocimiento de líneas de texto se utiliza el algoritmo DBSCAN para agrupar las palabras y signos en clusters y una vez agrupadas y separadas, estas pasan por el modelo para reconocer palabras.
+Para el reconocimiento de líneas de texto se toman los pixeles que no son blancos y se aplica el algoritmo DBSCAN para agrupar las palabras y signos en clusters, con esto se busca lograr la entrada deseada para la red neuronal, y se devuelve como resultado la concatenación de las predicciones realizadas por la misma.

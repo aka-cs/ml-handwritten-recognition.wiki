@@ -2,6 +2,7 @@ Se hace uso del dataset [IAM](https://fki.tic.heia-fr.ch/databases/iam-handwriti
 
 El dataset lo dividimos con una proporción 90:5:5, tomando el 90% de los datos para entrenamiento, el 5% para validación y el resto de prueba.
 
+## Reconocimiento de Palabras
 El dataset posee un archivo `words.txt` en el que las líneas con # son metadatos, que podemos ignorar, el resto de las líneas nos brindan información sobre cada imagen y sigue el siguiente formato:
 
 ```text
@@ -27,4 +28,30 @@ A continuación se procesan todas las etiquetas, para quedarnos solo con la pala
 Luego es necesario que todas las imágenes tengan las mismas dimensiones, pero de una forma tal que se mantengan las proporciones en la imagen y que el contenido de las mismas no se afecte, para esto se realiza una distorsión de la imagen manteniendo las proporciones y para el espacio restante se introduce un padding en la imagen.
 
 Luego todos estos datos preprocesados pasan a ser los datasets que usará el modelo.
-````
+
+## Reconocimiento de líneas
+
+El dataset también posee un archivo `lines.txt` en el que se sigue un formato similar al de `words.txt`:
+
+```text
+# format: a01-000u-00 ok 154 19 408 746 1663 91 A|MOVE|to|stop|Mr.|Gaitskell|from
+#
+#     a01-000u-00  -> line id for form a01-000u
+#     ok              -> result of word segmentation
+#                            ok: line is correctly segmented
+#                            err: segmentation of line has one or more errors
+#
+#                        notice: if the line could not be properly segmented
+#                                the transcription and extraction of the whole
+#                                line should not be affected negatively
+#
+#     154             -> graylevel to binarize line
+#     19              -> number of components for this line
+#     408 746 1663 91 -> bounding box around this line in x,y,w,h format
+#
+#     A|MOVE|to|stop|Mr.|Gaitskell|from
+#                     -> transcription for this line. word tokens are separated
+#                        by the character |
+```
+
+Una vez procesadas las líneas que nos interesan del archivo se procede a buscar las imágenes que se pasan al modelo para que este las separe y puedan ser procesadas posteriormente por otro modelo.
